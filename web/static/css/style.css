@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Tema — default ikut sistem, bisa di-override lewat [data-theme] di <html>
+   ========================================================================== */
+:root{
+  --bg:#0f1117; --panel:#171a23; --panel2:#1e222d; --line:#2a2f3d;
+  --txt:#e6e8ee; --muted:#8d94a6; --acc:#4f8cff; --acc2:#3b6fd4;
+  --ok:#31c48d; --warn:#f6a609; --err:#f05252;
+  --shadow:0 8px 26px #0008; --thumb-bg:#0f1117;
+  --r:10px;
+  --cols:6;                    /* kerapatan grid preview */
+}
+
+/* Terang: dipakai kalau sistem terang DAN user tidak memaksa gelap */
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f6fa; --panel:#ffffff; --panel2:#f0f2f7; --line:#dde1ea;
+    --txt:#1b2030; --muted:#69708a; --acc:#2f6fe4; --acc2:#2559bd;
+    --ok:#12885f; --warn:#b87200; --err:#d63a3a;
+    --shadow:0 8px 26px #1b203018; --thumb-bg:#e6e9f0;
+  }
+}
+
+/* Override eksplisit dari tombol tema */
+:root[data-theme="light"]{
+  --bg:#f4f6fa; --panel:#ffffff; --panel2:#f0f2f7; --line:#dde1ea;
+  --txt:#1b2030; --muted:#69708a; --acc:#2f6fe4; --acc2:#2559bd;
+  --ok:#12885f; --warn:#b87200; --err:#d63a3a;
+  --shadow:0 8px 26px #1b203018; --thumb-bg:#e6e9f0;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1117; --panel:#171a23; --panel2:#1e222d; --line:#2a2f3d;
+  --txt:#e6e8ee; --muted:#8d94a6; --acc:#4f8cff; --acc2:#3b6fd4;
+  --ok:#31c48d; --warn:#f6a609; --err:#f05252;
+  --shadow:0 8px 26px #0008; --thumb-bg:#0f1117;
+}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--txt);
+  font:14px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;
+  transition:background .15s,color .15s}
+
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ==========================================================================
+   Header + navigasi
+   ========================================================================== */
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;
+  background:var(--panel);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-size:16px;
+  font-weight:600;color:var(--txt)}
+.brand:hover{text-decoration:none}
+.nav{display:flex;gap:4px;margin-left:6px}
+.nav a{padding:6px 12px;border-radius:8px;font-size:13px;
+  color:var(--muted);font-weight:500}
+.nav a:hover{background:var(--panel2);color:var(--txt);text-decoration:none}
+.nav a.on{background:var(--acc);color:#fff}
+header .sp{flex:1}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.page{max-width:1600px;margin:0 auto;padding:18px 16px 40px}
+.page-head{display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;margin-bottom:16px}
+.page-head h1{font-size:19px;margin:0;font-weight:600}
+.page-head .sp{flex:1}
+.sub{color:var(--muted);font-size:12.5px}
+
+.split{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:960px){.split{grid-template-columns:1fr}}
+
+.card{background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:16px}
+.card h2{font-size:13px;margin:0 0 12px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted);font-weight:600}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* ==========================================================================
+   Form
+   ========================================================================== */
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input,select,button,textarea{font:inherit;color:var(--txt)}
+input[type=text],input[type=number],select{width:100%;background:var(--panel2);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,select:focus{border-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--txt)}
+.chk input{width:auto}
+
+button{cursor:pointer;border:none;border-radius:8px;padding:9px 14px;
+  background:var(--acc);color:#fff;font-weight:600}
+button:hover{background:var(--acc2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid var(--line);
+  color:var(--txt);font-weight:500}
+button.ghost:hover{background:var(--panel2)}
+button.danger{background:var(--err)}
+button.danger:hover{filter:brightness(.9)}
+button.danger.ghost{background:transparent;border-color:var(--err);color:var(--err)}
+button.danger.ghost:hover{background:var(--err);color:#fff}
+button.sm{padding:5px 10px;font-size:12px}
+button.wide{width:100%}
+button.icon{padding:6px 10px;font-size:14px;line-height:1}
+
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* ==========================================================================
+   Dropzone
+   ========================================================================== */
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:40px 18px;
+  text-align:center;color:var(--muted);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--acc);color:var(--txt);
+  background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.drop .ico{font-size:34px}
+.drop .big{font-size:15px;color:var(--txt);margin-top:6px}
+
+/* ==========================================================================
+   Segmented control
+   ========================================================================== */
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;overflow:hidden}
+.seg button{flex:1;background:transparent;border-radius:0;font-size:12px;
+  padding:8px 4px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--acc);color:#fff;font-weight:600}
+
+/* ==========================================================================
+   Progress
+   ========================================================================== */
+.bar{height:6px;background:var(--panel2);border-radius:4px;
+  overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+
+/* ==========================================================================
+   Kartu project (halaman list)
+   ========================================================================== */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.pcard:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--shadow)}
+.pcard .thumb{aspect-ratio:16/9;background:var(--thumb-bg);display:block;
+  width:100%;object-fit:cover;cursor:pointer}
+.pcard .ph{aspect-ratio:16/9;background:var(--thumb-bg);display:flex;
+  align-items:center;justify-content:center;font-size:30px;
+  color:var(--muted);cursor:pointer}
+.pcard .body{padding:12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.pcard .nm{font-weight:600;font-size:14px;cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .nm:hover{color:var(--acc)}
+.pcard .meta{font-size:11.5px;color:var(--muted);line-height:1.7}
+.pcard .acts{display:flex;gap:6px;padding:10px 12px;
+  border-top:1px solid var(--line);background:var(--panel2)}
+.pcard .acts .sp{flex:1}
+
+/* ==========================================================================
+   Grid preview frame — jumlah kolom diatur var --cols
+   ========================================================================== */
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(min(var(--cols),4),minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(min(var(--cols),2),minmax(0,1fr))}}
+
+.fr{position:relative;border:2px solid transparent;border-radius:8px;
+  overflow:hidden;background:var(--panel2);cursor:pointer;aspect-ratio:16/10}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.fr .cap{position:absolute;left:0;right:0;bottom:0;
+  background:linear-gradient(transparent,#000d 45%);
+  font-size:10px;line-height:1.35;padding:14px 6px 5px;color:#eef1f6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr .cap b{display:block;font-weight:600;font-size:10.5px;
+  overflow:hidden;text-overflow:ellipsis;color:#fff}
+.fr .ck{position:absolute;top:6px;left:6px;width:18px;height:18px;
+  border-radius:4px;background:#000a;border:1.5px solid #fff8;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:transparent}
+.fr.sel{border-color:var(--err)}
+.fr.sel .ck{background:var(--err);border-color:var(--err);color:#fff}
+
+/* grid renggang -> caption boleh lebih besar */
+.grid.wide .fr .cap{font-size:11.5px;padding:18px 9px 7px}
+.grid.wide .fr .cap b{font-size:12.5px}
+.grid.wide .fr .ck{width:22px;height:22px;font-size:14px}
+
+/* ==========================================================================
+   Kontrol kerapatan grid
+   ========================================================================== */
+.dens{display:flex;align-items:center;gap:8px}
+.dens input[type=range]{width:110px}
+.dens .val{font-size:12px;color:var(--muted);min-width:62px}
+
+/* ==========================================================================
+   Toolbar & statistik
+   ========================================================================== */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+.stat{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;
+  color:var(--muted);margin-bottom:12px}
+.stat b{color:var(--txt)}
+
+/* daftar label-nilai (Info Video) */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:12.5px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600;text-align:right}
+
+.empty{text-align:center;color:var(--muted);padding:56px 20px}
+.empty .ico{font-size:40px}
+.empty p{margin:10px 0 16px}
+
+/* ==========================================================================
+   Badge
+   ========================================================================== */
+.badge{font-size:10px;padding:2px 7px;border-radius:20px;
+  border:1px solid var(--line);white-space:nowrap}
+.badge.ready{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.badge.processing{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.badge.error{color:var(--err);border-color:color-mix(in srgb,var(--err) 45%,transparent)}
+.badge.uploaded{color:var(--muted)}
+
+/* ==========================================================================
+   Toast
+   ========================================================================== */
+#toast{position:fixed;right:18px;bottom:18px;display:flex;
+  flex-direction:column;gap:8px;z-index:200}
+.tst{background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;
+  font-size:13px;box-shadow:var(--shadow);animation:in .2s;
+  max-width:340px;transition:opacity .3s}
+.tst.err{border-left-color:var(--err)}
+.tst.ok{border-left-color:var(--ok)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+/* ==========================================================================
+   Modal preview
+   ========================================================================== */
+.modal{position:fixed;inset:0;background:#000c;display:none;
+  align-items:center;justify-content:center;z-index:150;padding:20px}
+.modal.on{display:flex}
+.modal img{max-width:92vw;max-height:82vh;border-radius:8px}
+.modal .mc{text-align:center}
+.modal .mi{color:#c9cee0;font-size:12px;margin-top:10px}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Project — Video To Frame{% endblock %}
+
+{% block body %}
+<div class="page">
+  <div class="page-head">
+    <h1>Project Tersimpan</h1>
+    <span class="sub" id="pcount"></span>
+    <div class="sp"></div>
+    <a href="{{ url_for('main.page_new') }}"><button>+ Project Baru</button></a>
+  </div>
+
+  <div id="loading" class="empty">Memuat…</div>
+
+  <div id="empty" class="empty" style="display:none">
+    <div class="ico">🎞</div>
+    <p>Belum ada project.<br>Import video untuk mulai membuat dataset.</p>
+    <a href="{{ url_for('main.page_new') }}"><button>+ Import Video</button></a>
+  </div>
+
+  <div class="pgrid" id="pgrid"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/projects.js') }}"></script>
+{% endblock %}

@@ -59,6 +59,14 @@ header{display:flex;align-items:center;gap:14px;padding:12px 20px;
 .nav a.on{background:var(--acc);color:#fff}
 header .sp{flex:1}
 
+/* jam & tanggal */
+.clock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.clock .date{font-size:11px;color:var(--muted);white-space:nowrap}
+.clock .time{font-size:14px;font-weight:600;
+  font-variant-numeric:tabular-nums;   /* lebar digit tetap, tidak goyang */
+  letter-spacing:.03em}
+@media(max-width:620px){.clock .date{display:none}}
+
 /* ==========================================================================
    Layout
    ========================================================================== */
@@ -71,6 +79,31 @@ header .sp{flex:1}
 
 .split{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
 @media(max-width:960px){.split{grid-template-columns:1fr}}
+
+/* Kolom sidebar: pembungkus dibiarkan setinggi baris (align-self:stretch)
+   supaya elemen sticky di dalamnya punya ruang untuk "berjalan" saat
+   di-scroll. Sticky sendiri dipasang di .sticky-inner, bukan di grid item. */
+.side-col{align-self:stretch}
+
+/* Sidebar ikut menempel saat grid preview di-scroll.
+   --hdr = tinggi header sticky (diukur ulang oleh common.js).
+   Tinggi dibatasi viewport dikurangi header, jadi isi yang kepanjangan
+   di-scroll di dalam sidebar sendiri tanpa tersembunyi di balik header. */
+:root{--hdr:57px}
+.sticky-inner{position:sticky;top:calc(var(--hdr) + 16px);
+  /* sisakan ruang bawah supaya kartu terakhir tidak mepet tepi layar */
+  max-height:calc(100vh - var(--hdr) - 34px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding-right:4px;scrollbar-width:thin}
+.sticky-inner::-webkit-scrollbar{width:8px}
+.sticky-inner::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.sticky-inner::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+.sticky-inner::-webkit-scrollbar-track{background:transparent}
+
+/* layar pendek/sempit: biarkan mengalir normal, sticky malah menyempitkan */
+@media(max-width:960px),(max-height:560px){
+  .sticky-inner{position:static;max-height:none;overflow:visible;padding-right:0}
+}
 
 .card{background:var(--panel);border:1px solid var(--line);
   border-radius:var(--r);padding:16px}

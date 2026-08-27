@@ -100,9 +100,53 @@ window.VTF = (function () {
     m.classList.add('on');
   }
 
+  // ==================== JAM NAVBAR ====================
+  const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+                 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+  function initClock() {
+    const elDate = $('#clockDate');
+    const elTime = $('#clockTime');
+    if (!elDate || !elTime) return;
+
+    const pad = n => String(n).padStart(2, '0');
+
+    function tick() {
+      const d = new Date();
+      elDate.textContent = HARI[d.getDay()] + ', ' + d.getDate() + ' ' +
+                           BULAN[d.getMonth()] + ' ' + d.getFullYear();
+      elTime.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) +
+                           ':' + pad(d.getSeconds());
+    }
+
+    tick();
+    // sinkron ke pergantian detik supaya tidak ngesot
+    setTimeout(() => { tick(); setInterval(tick, 1000); }, 1000 - new Date().getMilliseconds());
+  }
+
+  // ==================== TINGGI HEADER ====================
+  /* Header bisa berubah tinggi (wrap di layar sempit). Ukur dan simpan ke
+     --hdr supaya sidebar sticky menempel tepat di bawahnya. */
+  function initHeaderVar() {
+    const hd = document.querySelector('header');
+    if (!hd) return;
+
+    const sync = () => {
+      const h = Math.round(hd.getBoundingClientRect().height);
+      if (h) document.documentElement.style.setProperty('--hdr', h + 'px');
+    };
+
+    sync();
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(hd);
+    else window.addEventListener('resize', sync);
+  }
+
   // ==================== INIT ====================
   initTheme();
   initModal();
+  initClock();
+  initHeaderVar();
 
   return { $, api, jsonReq, toast, fmtDur, fmtDate, showImage, store, load };
 })();

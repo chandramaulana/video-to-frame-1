@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{block "title" .}}Video To Frame{{end}}</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script>
+  /* Terapkan tema sebelum render supaya tidak ada kedip putih saat muat. */
+  (function(){
+    try{
+      var t = localStorage.getItem('vtf-theme');
+      if(t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/">🎬 Video To Frame</a>
+  <nav class="nav">
+    <a href="/"
+       class="{{if eq .Active "projects"}}on{{end}}">Project</a>
+    <a href="/new"
+       class="{{if eq .Active "new"}}on{{end}}">+ Baru</a>
+  </nav>
+  <div class="sp"></div>
+  <div class="clock" id="clock">
+    <span class="date" id="clockDate"></span>
+    <span class="time" id="clockTime"></span>
+  </div>
+  <button class="ghost icon" id="themeBtn" title="Ganti tema terang/gelap"></button>
+</header>
+
+{{block "body" .}}{{end}}
+
+<div class="modal" id="modal">
+  <div class="mc">
+    <img id="mimg" alt="preview frame">
+    <div class="mi" id="mtxt"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="/static/js/common.js"></script>
+{{block "scripts" .}}{{end}}
+</body>
+</html>

@@ -1,0 +1,26 @@
+{{define "title"}}Project — Video To Frame{{end}}
+
+{{define "body"}}
+<div class="page">
+  <div class="page-head">
+    <h1>Project Tersimpan</h1>
+    <span class="sub" id="pcount"></span>
+    <div class="sp"></div>
+    <a href="/new"><button>+ Project Baru</button></a>
+  </div>
+
+  <div id="loading" class="empty">Memuat…</div>
+
+  <div id="empty" class="empty" style="display:none">
+    <div class="ico">🎞</div>
+    <p>Belum ada project.<br>Import video untuk mulai membuat dataset.</p>
+    <a href="/new"><button>+ Import Video</button></a>
+  </div>
+
+  <div class="pgrid" id="pgrid"></div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/projects.js"></script>
+{{end}}

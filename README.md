@@ -3,7 +3,52 @@
 Dashboard untuk mengubah video jadi kumpulan gambar (frame), sebagai bahan
 anotasi di **Label Studio** untuk training **YOLO**.
 
-## Menjalankan
+## Aplikasi Windows (Go) — disarankan
+
+Backend sudah di-port ke Go: satu file `VideoToFrame.exe` (UI ikut di-embed),
+memakai `ffmpeg` yang dibundel untuk membaca video. Tidak perlu Python/OpenCV.
+
+**Install:** jalankan `dist\VideoToFrame-Setup-<versi>.exe`. Tidak butuh hak admin
+(default ke `%LOCALAPPDATA%\Programs\Video To Frame`).
+
+Saat dibuka, aplikasi menjalankan server lokal di `http://127.0.0.1:5757` lalu
+membuka jendela aplikasi (Edge/Chrome mode app). Ikon di **system tray**:
+buka ulang jendela, buka di browser, buka folder data, keluar.
+
+Data project disimpan di `%LOCALAPPDATA%\VideoToFrame\projects` (tidak terhapus
+saat uninstall). Format `meta.json` sama dengan versi Python, jadi project lama
+bisa dipindah ke sana.
+
+Opsi command line:
+
+| Flag           | Default                    | Isi                                        |
+|----------------|----------------------------|--------------------------------------------|
+| `-data`        | `%LOCALAPPDATA%\VideoToFrame` | folder data (atau env `VTF_DATA_DIR`)  |
+| `-port`        | `5757`                     | kalau dipakai program lain, pilih port acak |
+| `-host`        | `127.0.0.1`                | `0.0.0.0` supaya bisa diakses dari LAN      |
+| `-no-browser`  |                            | jangan buka jendela saat start              |
+| `-no-tray`     |                            | mode server/console tanpa ikon tray         |
+
+### Build
+
+Butuh Go 1.24+, ffmpeg (build shared/static, default `C:fmpegin`), dan
+Inno Setup 6 (`winget install JRSoftware.InnoSetup`).
+
+```powershell
+.uild.ps1 -Version 1.0.0                 # exe + installer
+.uild.ps1 -FfmpegDir D:fmpegin       # ffmpeg dari lokasi lain
+.uild.ps1 -SkipInstaller                 # hanya distpp (portable)
+```
+
+Development tanpa build installer:
+
+```bash
+go run ./cmd/videotoframe -data . -no-tray     # pakai folder projects/ di repo
+```
+
+Ikon dibuat oleh `go run ./tools/genicon cmd/videotoframe`.
+
+## Versi Python (lama)
 
 ```bash
 pip install -r requirements.txt
@@ -25,28 +70,22 @@ Tiap halaman punya URL sendiri, jadi bisa di-bookmark dan tombol back browser ja
 ## Struktur
 
 ```
-app.py                     entrypoint — jalankan ini
-core/
-  config.py                konfigurasi (path, limit, port)
-  utils.py                 helper: slug, ukuran, path project
-  video.py                 operasi OpenCV: probe, resize, dedup, blur, rencana frame
-  storage.py               baca/tulis project di disk, daftar, hapus, ZIP
-  extractor.py             worker ekstraksi (thread) + progress
+cmd/videotoframe/          entrypoint Go: server lokal, tray, jendela app, ikon
+internal/core/             logika inti Go
+  config.go                folder data, limit
+  video.go                 ffprobe, rencana frame, pembaca frame (ffmpeg pipe)
+  imageops.go              resize, dHash, blur (variance of Laplacian), encode
+  storage.go               meta.json, daftar/hapus project, ZIP
+  extractor.go             job ekstraksi + progress (encode paralel)
 web/
-  __init__.py              Flask app factory
-  routes.py                endpoint halaman + API
-  templates/
-    base.html              kerangka: header, nav, tema, modal
-    projects.html          halaman daftar project
-    new.html               halaman import
-    review.html            halaman review
-  static/css/style.css     tampilan + token tema terang/gelap
-  static/js/
-    common.js              tema, toast, helper API, modal (dipakai semua halaman)
-    projects.js            logika halaman daftar
-    new.js                 logika upload
-    review.js              parameter, ekstraksi, grid, seleksi frame
-projects/                  data tersimpan (dibuat otomatis, tidak di-commit)
+  server.go                endpoint halaman + API (Go), embed aset
+  templates_go/            template halaman versi Go
+  static/                  CSS + JS (dipakai versi Go dan Python)
+  templates/, *.py         versi Python (Flask)
+core/                      versi Python
+installer/VideoToFrame.iss skrip Inno Setup
+build.ps1                  build exe + installer
+tools/genicon/             generator ikon aplikasi
 ```
 
 ## Tema & tampilan
@@ -59,7 +98,7 @@ projects/                  data tersimpan (dibuat otomatis, tidak di-commit)
 
 ## Data project
 
-Setiap project disimpan di `projects/<tanggal>_<nama>/`:
+Setiap project disimpan di `<folder data>/projects/<tanggal>_<nama>/`:
 
 ```
 source.mp4     video asli (disimpan agar bisa ekstrak ulang tanpa upload lagi)

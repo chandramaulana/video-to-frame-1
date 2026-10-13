@@ -1,0 +1,39 @@
+{{define "title"}}Project Baru — Video To Frame{{end}}
+
+{{define "body"}}
+<div class="page" style="max-width:860px">
+  <div class="page-head">
+    <h1>Project Baru</h1>
+    <div class="sp"></div>
+    <a href="/"><button class="ghost">← Kembali</button></a>
+  </div>
+
+  <div class="card">
+    <h2>Import Video</h2>
+
+    <div class="drop" id="drop">
+      <div class="ico">⬆</div>
+      <div class="big">Klik atau drop video di sini</div>
+      <div class="hint">mp4, avi, mov, mkv, webm, flv, wmv, m4v, mpg, 3gp, ts — maks 8 GB</div>
+    </div>
+    <input type="file" id="file" accept="video/*" hidden>
+
+    <label style="margin-top:16px">Nama project <span class="hint">(opsional)</span></label>
+    <input type="text" id="pname" placeholder="Kosongkan untuk pakai nama file video">
+
+    <div id="upbox" style="display:none;margin-top:14px">
+      <div class="bar"><i id="upbar"></i></div>
+      <div class="hint" id="uptxt"></div>
+    </div>
+
+    <div class="hint" style="margin-top:16px">
+      Video asli ikut disimpan di server, jadi Anda bisa mengekstrak ulang
+      dengan parameter berbeda tanpa perlu mengunggah lagi.
+    </div>
+  </div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="/static/js/new.js"></script>
+{{end}}
